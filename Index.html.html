@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b1422">
+<title>Wedding Invitation | Vishwajitsinh & Anuradhaba</title>
+<style>
+:root{--wine:#4b1422;--wine2:#6b1d31;--gold:#d9b66f;--cream:#fff7e8;--ink:#3d2024}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#260d16;color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+button,a{font:inherit}
+.page{min-height:100vh;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 0%,rgba(217,182,111,.17),transparent 48%),
+ linear-gradient(145deg,#260d16,#4b1422 55%,#230b13)}
+.topline{height:7px;background:linear-gradient(90deg,#8d6330,var(--gold),#fff0bd,var(--gold),#8d6330)}
+.wrap{width:min(920px,92%);margin:auto}
+.hero{min-height:100svh;display:grid;place-items:center;padding:34px 0 50px;text-align:center;position:relative}
+.hero:before,.hero:after{content:"✦";position:absolute;color:rgba(217,182,111,.35);font-size:30px}
+.hero:before{top:12%;left:9%}.hero:after{bottom:13%;right:10%}
+.eyebrow{color:var(--gold);letter-spacing:.24em;text-transform:uppercase;font-size:.72rem}
+h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1.03;margin:14px 0;color:#f5dfad;font-weight:normal}
+.names{font-size:clamp(1.25rem,4vw,2rem);color:#fff2d6;margin:12px 0}
+.date-pill{display:inline-block;border:1px solid rgba(217,182,111,.65);border-radius:99px;padding:9px 18px;color:#f4dca8;margin-top:12px;letter-spacing:.08em;font-size:.82rem}
+.envelope-stage{width:min(420px,88vw);height:270px;margin:35px auto 20px;perspective:1000px;position:relative}
+.envelope{position:absolute;inset:38px 0 0;background:linear-gradient(135deg,#8b283c,#5a1428);border:1px solid #d9b66f;box-shadow:0 20px 55px #14060a;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49.5%,rgba(240,207,139,.85) 50%,transparent 50.6%),linear-gradient(-35deg,transparent 49.5%,rgba(240,207,139,.55) 50%,transparent 50.6%);opacity:.7}
+.flap{position:absolute;z-index:3;left:0;top:0;width:100%;height:56%;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(135deg,#a53b4d,#6b1b30);border-top:1px solid #e3c47d;transition:transform 1s ease;filter:drop-shadow(0 4px 3px #240812)}
+.seal{position:absolute;z-index:4;left:50%;top:48%;transform:translate(-50%,-50%);width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f3d98e,#a87932 70%);color:#64182b;font-size:1.65rem;box-shadow:0 4px 15px #210711}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0;transition:opacity .25s}
+.open-btn{cursor:pointer;background:linear-gradient(120deg,#f1d99c,#c49a51);color:#4b1422;border:0;border-radius:99px;padding:14px 27px;font-weight:bold;letter-spacing:.1em;box-shadow:0 7px 20px #17070d}
+.hint{font-size:.82rem;color:#e6cda0;margin-top:12px}
+.content{display:none;background:var(--cream);color:var(--ink);padding:0 0 48px}
+.content.show{display:block;animation:fadeIn .9s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.content-inner{width:min(850px,91%);margin:auto}
+.invite-head{text-align:center;padding:62px 12px 35px}
+.om{font-size:1rem;color:#9c7135;letter-spacing:.12em}
+.invite-head h2{font-size:clamp(2.1rem,6vw,3.8rem);font-weight:normal;color:#6b1d31;margin:15px 0 8px}
+.invite-head p{line-height:1.8;color:#725b4c}
+.couple-art{width:min(520px,100%);margin:16px auto 22px;display:block;border-radius:22px}
+.names-large{font-size:clamp(1.9rem,5vw,3rem);color:#6b1d31;margin:12px 0}
+.amp{color:#b28a4a;font-style:italic}
+.rule{width:110px;height:1px;background:#c8a45e;margin:24px auto}
+.section-title{text-align:center;color:#6b1d31;font-size:2rem;font-weight:normal;margin:0 0 8px}
+.section-sub{text-align:center;color:#8b7668;margin:0 0 25px;font-size:.95rem}
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:25px 0 40px}
+.event{background:#fffdf8;border:1px solid #e6d6b7;border-radius:18px;padding:22px 20px;box-shadow:0 8px 22px rgba(81,40,24,.07);position:relative}
+.event:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;background:#c59b52;border-radius:5px}
+.event .symbol{font-size:1.7rem}
+.event h3{margin:9px 0 7px;color:#6b1d31;font-size:1.28rem;font-weight:normal}
+.event .when{font-weight:bold;color:#8b6331}
+.event p{margin:7px 0 0;color:#755f53;line-height:1.55;font-size:.92rem}
+.venue{margin:12px 0 35px;text-align:center;padding:28px 20px;background:#f4ead7;border:1px solid #e0c99d;border-radius:20px}
+.venue h3{font-weight:normal;color:#6b1d31;font-size:1.55rem;margin:0 0 10px}
+.map-btn{display:inline-block;margin-top:14px;text-decoration:none;background:#6b1d31;color:#fff2d6;padding:12px 20px;border-radius:99px;letter-spacing:.04em}
+.footer{text-align:center;padding:20px 10px 0;color:#8a6c5b;line-height:1.7}
+.footer strong{display:block;color:#6b1d31;font-size:1.25rem;font-weight:normal}
+@media(max-width:620px){.events{grid-template-columns:1fr}.envelope-stage{height:235px}.hero{padding-top:25px}.event{padding:20px}.invite-head{padding-top:45px}}
+@media print{body{background:white}.hero{display:none}.content{display:block!important}.map-btn{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topline"></div>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A celebration of love & togetherness</div>
+    <h1>Wedding<br>Invitation</h1>
+    <div class="names">Vishwajitsinh <span style="color:var(--gold)">&</span> Anuradhaba</div>
+    <div class="date-pill">26 JANUARY 2027</div>
+    <div class="envelope-stage">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div><div class="seal">❦</div>
+      </div>
+    </div>
+    <button class="open-btn" id="openBtn" type="button">OPEN INVITATION</button>
+    <div class="hint">Tap to open your invitation</div>
+  </div>
+</section>
+</div>
+<main class="content" id="invitation">
+  <div class="content-inner">
+    <header class="invite-head">
+      <div class="om">॥ શ્રી ગણેશાય નમઃ ॥</div>
+      <div class="rule"></div>
+      <p>With the blessings of our families,<br>we joyfully invite you to celebrate</p>
+      <h2>Our Wedding</h2>
+      <div class="names-large">Vishwajitsinh <span class="amp">&</span> Anuradhaba</div>
+      <p>as we begin a beautiful new journey together.</p>
+      <svg class="couple-art" viewBox="0 0 600 310" role="img" aria-label="Decorative illustration of a bride and groom">
+        <defs>
+          <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f5e6c9"/><stop offset="1" stop-color="#e9cba0"/></linearGradient>
+          <linearGradient id="red" x2="1" y2="1"><stop stop-color="#c64b5d"/><stop offset="1" stop-color="#7d1d35"/></linearGradient>
+          <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f7df9b"/><stop offset="1" stop-color="#b78235"/></linearGradient>
+        </defs>
+        <rect x="2" y="2" width="596" height="306" rx="22" fill="url(#bg)"/>
+        <circle cx="300" cy="130" r="100" fill="#fff4dc" opacity=".55"/>
+        <path d="M60 270 Q300 215 540 270" fill="none" stroke="#c59b52" stroke-width="2" opacity=".55"/>
+        <!-- groom -->
+        <path d="M165 265 Q166 178 215 166 Q265 180 270 265Z" fill="#f8f0df" stroke="#b58a4b" stroke-width="3"/>
+        <path d="M190 178 Q213 145 242 177 L253 265 L180 265Z" fill="#fff8e9"/>
+        <path d="M188 116 Q180 73 217 69 Q253 70 253 113 Q249 146 221 151 Q193 144 188 116Z" fill="#b87955"/>
+        <path d="M184 104 Q175 57 218 54 Q258 57 257 104 Q229 84 184 104Z" fill="#9b243c"/>
+        <path d="M184 90 Q217 48 257 89" fill="none" stroke="#e8c77a" stroke-width="8"/>
+        <circle cx="208" cy="117" r="3" fill="#442a24"/><circle cx="235" cy="117" r="3" fill="#442a24"/>
+        <path d="M210 133 Q222 143 235 132" fill="none" stroke="#7b3e36" stroke-width="3" stroke-linecap="round"/>
+        <path d="M215 167 L222 198 L232 168" fill="none" stroke="#c59b52" stroke-width="4"/>
+        <!-- bride -->
+        <path d="M315 265 Q321 175 382 160 Q444 176 451 265Z" fill="url(#red)" stroke="#b58a4b" stroke-width="3"/>
+        <path d="M330 192 Q380 220 436 190 L451 265 L315 265Z" fill="#a52d45"/>
+        <path d="M345 111 Q344 70 383 66 Q422 69 423 112 Q418 148 383 151 Q349 145 345 111Z" fill="#b87955"/>
+        <path d="M340 104 Q338 56 385 52 Q430 56 430 112 Q413 91 393 85 Q365 92 340 104Z" fill="#9d243e"/>
+        <path d="M342 89 Q382 41 427 90" fill="none" stroke="#e9c77c" stroke-width="7"/>
+        <circle cx="370" cy="115" r="3" fill="#442a24"/><circle cx="397" cy="115" r="3" fill="#442a24"/>
+        <path d="M371 132 Q383 141 397 131" fill="none" stroke="#7b3e36" stroke-width="3" stroke-linecap="round"/>
+        <path d="M350 146 Q383 166 416 146" fill="none" stroke="#e8c77a" stroke-width="5"/>
+        <path d="M351 160 Q382 185 415 160" fill="none" stroke="#e8c77a" stroke-width="3"/>
+        <path d="M318 175 Q296 111 350 78 Q352 140 383 153 Q351 165 318 175Z" fill="#b52e49" opacity=".72"/>
+        <!-- decorative flowers -->
+        <g fill="#fff8e9" stroke="#c59b52" stroke-width="1.5"><circle cx="105" cy="70" r="10"/><circle cx="95" cy="60" r="8"/><circle cx="115" cy="60" r="8"/><circle cx="95" cy="80" r="8"/><circle cx="115" cy="80" r="8"/><circle cx="500" cy="75" r="10"/><circle cx="490" cy="65" r="8"/><circle cx="510" cy="65" r="8"/><circle cx="490" cy="85" r="8"/><circle cx="510" cy="85" r="8"/></g>
+        <g fill="#c59b52"><circle cx="105" cy="70" r="4"/><circle cx="500" cy="75" r="4"/></g>
+        <text x="300" y="292" text-anchor="middle" fill="#8b6331" font-size="12" letter-spacing="3">WITH LOVE & BLESSINGS</text>
+      </svg>
+      <div class="date-pill" style="background:#6b1d31;color:#fff2d6">TUESDAY · 26 JANUARY 2027</div>
+    </header>
+
+    <section>
+      <h2 class="section-title">Wedding Celebrations</h2>
+      <p class="section-sub">Your presence will make every moment more special.</p>
+      <div class="events">
+        <article class="event">
+          <div class="symbol">🪔</div>
+          <h3>Ganesh Sthapna</h3>
+          <div class="when">25 January 2027 · 8:00 AM</div>
+          <p>Beginning the celebrations with the blessings of Lord Ganesha.</p>
+        </article>
+        <article class="event">
+          <div class="symbol">🌼</div>
+          <h3>Mandap Mahurat</h3>
+          <div class="when">25 January 2027 · 9:00 AM</div>
+          <p>A beautiful traditional ceremony as we prepare the wedding mandap.</p>
+        </article>
+        <article class="event">
+          <div class="symbol">💃</div>
+          <h3>Garba Night</h3>
+          <div class="when">25 January 2027 · 9:00 PM</div>
+          <p>An evening of music, dance and joyful celebration. Come join the fun!</p>
+        </article>
+        <article class="event">
+          <div class="symbol">💍</div>
+          <h3>Wedding Ceremony</h3>
+          <div class="when">26 January 2027</div>
+          <p>The auspicious day we begin our journey together. Wedding time to be announced.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="venue">
+      <div class="eyebrow" style="color:#946b32">The Celebration Venue</div>
+      <h3>Vaibhavi Party Plot</h3>
+      <p>Radhu, Kheda, Gujarat, India</p>
+      <p style="font-size:.9rem;color:#806b5b">All ceremonies will take place at the same venue.</p>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Vaibhavi+Party+Plot%2C+Radhu%2C+Kheda%2C+Gujarat%2C+India" target="_blank" rel="noopener">📍 GET DIRECTIONS</a>
+    </section>
+
+    <footer class="footer">
+      We look forward to celebrating with you.
+      <strong>Vishwajitsinh & Anuradhaba</strong>
+      With love and warm regards from both families
+      <div class="rule"></div>
+      <span style="font-size:.78rem">॥ शुभ विवाह ॥</span>
+    </footer>
+  </div>
+</main>
+<script>
+const btn=document.getElementById('openBtn');
+const envelope=document.getElementById('envelope');
+const invitation=document.getElementById('invitation');
+btn.addEventListener('click',()=>{
+  envelope.classList.add('open');
+  btn.textContent='INVITATION OPENED';
+  btn.disabled=true;
+  setTimeout(()=>{
+    invitation.classList.add('show');
+    invitation.scrollIntoView({behavior:'smooth'});
+  },650);
+});
+</script>
+</body>
+</html>
